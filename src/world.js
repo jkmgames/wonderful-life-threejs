@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import THREE from './three.js';
 import { SEASONS } from './state.js';
 
 const mat = (color, roughness = 0.85, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
@@ -67,6 +67,7 @@ export class World {
   constructor(scene, state) {
     this.scene = scene;
     this.state = state;
+    this.scene.background = new THREE.Color('#87ceeb');
     this.targets = [];
     this.trees = [];
     this.plotMeshes = [];

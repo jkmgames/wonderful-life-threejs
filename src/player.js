@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import THREE from './three.js';
 
 const toolIcons = ['⛏️', '🚿', '🌾', '🥔', '🍅', '🌽', '🍓', '🍞'];
 const toolLabels = ['Hoe', 'Water', 'Sickle', 'Turnip', 'Tomato', 'Corn', 'Berry', 'Snack'];

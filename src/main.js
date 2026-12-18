@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import THREE from './three.js';
 import { loadState, saveState, advanceDay } from './state.js';
 import { World } from './world.js';
 import { Farming } from './farming.js';
@@ -88,9 +88,6 @@ let saveTimer = 0;
 let lastFrame = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
-  const loadingScreen = document.querySelector('#loading-screen');
-  loadingScreen.classList.add('ready');
-  window.setTimeout(() => loadingScreen.remove(), 400);
   const dt = Math.min((now - lastFrame) / 1000, .05);
   lastFrame = now;
   elapsed += dt;
@@ -108,6 +105,9 @@ function animate(now) {
   renderer.render(scene, camera);
 }
 requestAnimationFrame(animate);
+const loadingScreen = document.querySelector('#loading-screen');
+loadingScreen.classList.add('ready');
+window.setTimeout(() => loadingScreen.remove(), 400);
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;

@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import THREE from './three.js';
 import { CROPS, SEASONS, clockLabel, formatMoney } from './state.js';
 
 export class UI {

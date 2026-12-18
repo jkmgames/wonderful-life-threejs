@@ -1,4 +1,4 @@
-import * as THREE from 'https://esm.sh/three@0.170.0';
+import THREE from './three.js';
 import { CROPS } from './state.js';
 
 const soilColors = { untilled: '#78a55d', tilled: '#9a7049', watered: '#503b30' };
