@@ -140,6 +140,10 @@ export class AudioManager {
         [659.25, 783.99, 987.77, ...(name === 'celebrate' ? [1174.66, 1318.51] : [])]
           .forEach((frequency, i) => this.tone('sine', frequency, frequency * 1.03, .22, now + i * .09, this.sfxGain, .14));
       }
+      if (name === 'jump') {
+        this.tone('triangle', 240, 460, .16, now, this.sfxGain, .08);
+        this.tone('sine', 480, 620, .12, now + .04, this.sfxGain, .045);
+      }
       if (name === 'moo') this.moo(now);
       if (name === 'cluck') this.cluck(now);
     }).catch(error => console.warn('Audio playback could not start.', error));

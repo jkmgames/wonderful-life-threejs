@@ -6,4 +6,4 @@ A zero-build Three.js farming game set in Forget-Me-Not Valley. Open `index.html
 python3 -m http.server 8000
 ```
 
-Visit <http://localhost:8000>. Move with WASD or the arrow keys, jog with Shift, interact with E or Space, orbit with Q/E or right-drag, and choose tools with 1–8 or the mouse wheel. Progress and sound preferences save automatically in the browser.
+Visit <http://localhost:8000>. Move with WASD or the arrow keys, jog with Shift, jump with Space, open your bag with E, interact with a nearby target using right-click, and look around with the mouse. Choose tools with 1–8 or the mouse wheel. Progress and sound preferences save automatically in the browser.

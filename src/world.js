@@ -27,10 +27,10 @@ function makeTree(parent, x, z, color, scale = 1) {
   const tree = new THREE.Group();
   tree.position.set(x, 0, z);
   tree.scale.setScalar(scale);
-  cylinder(tree, 'tree trunk', [0, 1.4, 0], .22, .32, 2.8, mat('#73543b'));
+  cylinder(tree, 'tree trunk', [0, 1.4, 0], .22, .32, 2.8, mat('#73543b'), 12);
   const foliage = [];
   for (let i = 0; i < 3; i++) {
-    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35 - i * .12, 1), mat(color));
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.35 - i * .12, 18, 14), mat(color));
     crown.position.set((i - 1) * .27, 3.2 + i * .72, 0);
     crown.scale.set(1.05, 1.1, 1);
     crown.castShadow = true;
@@ -46,15 +46,31 @@ function makeBuilding(parent, name, position, width, depth, wallColor, roofColor
   group.name = name;
   group.position.set(...position);
   box(group, `${name} walls`, [0, 1.8, 0], [width, 3.6, depth], mat(wallColor));
-  box(group, `${name} roof`, [0, 3.9, 0], [width + .8, .35, depth + .8], mat(roofColor));
-  const roofA = new THREE.Mesh(new THREE.BoxGeometry(width + .7, .27, depth / 2 + .65), mat(roofColor));
-  roofA.position.set(0, 4.15, -depth * .24);
-  roofA.rotation.x = -.35;
+  const roofMaterial = mat(roofColor, .72);
+  const roofLength = Math.hypot(depth / 2 + .45, 1.05);
+  const roofAngle = Math.atan2(1.05, depth / 2 + .45);
+  const roofA = new THREE.Mesh(new THREE.BoxGeometry(width + .9, .2, roofLength), roofMaterial);
+  roofA.position.set(0, 4.38, -depth * .25);
+  roofA.rotation.x = -roofAngle;
+  roofA.castShadow = true;
   group.add(roofA);
   const roofB = roofA.clone();
   roofB.position.z = depth * .24;
-  roofB.rotation.x = .35;
+  roofB.rotation.x = roofAngle;
   group.add(roofB);
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(-width / 2, 3.58);
+  gableShape.lineTo(width / 2, 3.58);
+  gableShape.lineTo(0, 5.25);
+  gableShape.closePath();
+  const gableGeometry = new THREE.ShapeGeometry(gableShape, 1);
+  const gableMaterial = new THREE.MeshStandardMaterial({ color: wallColor, roughness: .88, side: THREE.DoubleSide });
+  for (const z of [-depth / 2 - .012, depth / 2 + .012]) {
+    const gable = new THREE.Mesh(gableGeometry, gableMaterial);
+    gable.position.z = z;
+    gable.castShadow = true;
+    group.add(gable);
+  }
   box(group, `${name} door`, [0, 1.1, depth / 2 + .035], [.9, 2.1, .12], mat('#714832'));
   box(group, `${name} window left`, [-width * .3, 2.2, depth / 2 + .04], [.65, .65, .11], mat('#a8d7cf', .3, { emissive: '#ffac50', emissiveIntensity: .05 }));
   box(group, `${name} window right`, [width * .3, 2.2, depth / 2 + .04], [.65, .65, .11], mat('#a8d7cf', .3, { emissive: '#ffac50', emissiveIntensity: .05 }));
@@ -188,8 +204,7 @@ export class World {
       this.scene.add(lower);
     };
     fence(4, -3, 21, -3, 8); fence(21, -3, 21, 13, 7); fence(21, 13, 4, 13, 8); fence(4, 13, 4, -3, 7);
-    const soil = mat('#78a55d');
-    const spacing = 2.05;
+    const soil = mat('#6f965b', .96);
     this.state.plots.forEach((plot, i) => {
       const group = new THREE.Group();
       group.position.set(plot.x, .04, plot.z);
@@ -242,7 +257,6 @@ export class World {
     }
     this.materials.fence = fenceTop;
     this.materials.wood = wood;
-    this.materials.spacing = spacing;
     this.farmhouse = farmhouse;
   }
 
@@ -304,8 +318,8 @@ export class World {
     const t = state.time % 24;
     let daylight = THREE.MathUtils.smoothstep(t, 5.2, 8) * (1 - THREE.MathUtils.smoothstep(t, 18, 21));
     daylight = Math.max(.18, daylight);
-    sun.intensity = .22 + daylight * 1.65;
-    hemi.intensity = .34 + daylight * .72;
+    sun.intensity = .2 + daylight * 1.5;
+    hemi.intensity = .5 + daylight * .85;
     const day = new THREE.Color('#87ceeb');
     const dusk = new THREE.Color('#d98060');
     const night = new THREE.Color('#101c31');
@@ -315,7 +329,8 @@ export class World {
     this.scene.fog.color.copy(sky);
     this.scene.fog.density = .0045;
     sun.color.set(t >= 17 && t < 20 ? '#ff9a55' : t > 20 || t < 5 ? '#7892c1' : '#fff3d4');
-    sun.position.set(Math.cos(t / 24 * Math.PI * 2) * 32, Math.max(8, Math.sin(t / 24 * Math.PI * 2) * 36), 14);
+    const solarPhase = (t - 6) / 12 * Math.PI;
+    sun.position.set(Math.cos(solarPhase) * 32, Math.max(8, Math.sin(solarPhase) * 36), 14);
     this.river.material.opacity = .76 + Math.sin(elapsed * 2.2) * .05;
     this.fireflies.children.forEach((fly, i) => {
       fly.material.opacity = .5 + Math.sin(elapsed * 3 + i) * .5;

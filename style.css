@@ -46,4 +46,12 @@ body{min-width:320px}
 .modal h2{font:700 27px Fraunces,serif;margin:0 0 5px;color:#526e43}.modal p{margin:4px 0 15px;color:#6b725d;font-size:13px;line-height:1.55}
 .modal-actions{display:grid;gap:8px}.shop-row{display:flex;align-items:center;gap:10px;background:#f5f1dd;padding:10px;border-radius:12px}.shop-row span{flex:1;font-size:13px}.shop-row small{display:block;color:#82866f;margin-top:3px}.action-button{border:0;border-radius:9px;background:#789c59;color:white;padding:9px 12px;font:700 12px "DM Sans",sans-serif;cursor:pointer}.action-button:hover{background:#66884b}.action-button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#d7dfc2;color:#566744}.modal-footer{display:flex;justify-content:flex-end;margin-top:13px}
 .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.summary-cell{background:#f4f0dc;border-radius:10px;padding:10px;font-size:12px}.summary-cell strong{display:block;font-size:16px;color:#597344}
+.modal h3{margin:12px 0 7px;color:#60764d;font:700 13px "DM Sans",sans-serif}
+.inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.inventory-item{min-height:54px;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px;padding:7px 9px;border-radius:11px;background:#f4f0dc;font-size:11px}
+.inventory-item>span{font-size:20px}.inventory-item strong{color:#60764d;font-size:13px}
+.inventory-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.inventory-tool{display:grid;justify-items:center;gap:4px;padding:8px 3px;border:1px solid #e1dec9;border-radius:11px;background:#fffdf3;color:#526348;cursor:pointer}
+.inventory-tool:hover{background:#edf4dc;border-color:#94af75}.inventory-tool span{font-size:22px}.inventory-tool small{font-size:9px}
+canvas#world{cursor:grab}canvas#world:active{cursor:grabbing}
 @media(max-width:600px){.top-left{top:10px;left:10px;width:210px;gap:6px}.top-right{top:10px;right:10px;gap:5px}.brand strong{font-size:16px}.brand small{font-size:9px}#calendar,#vitals{padding:8px 10px}.audio-controls{padding:6px}.audio-controls input{width:55px}.hotbar{bottom:38px;gap:3px;padding:5px}.slot{width:min(11vw,49px);height:52px}.controls-hint{font-size:9px;right:8px;bottom:8px}.prompt{bottom:111px;font-size:11px}.reset-button{font-size:10px;padding:7px}.brand-mark{font-size:25px}}

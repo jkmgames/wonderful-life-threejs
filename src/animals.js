@@ -26,28 +26,29 @@ function makeCow(scene, name, x, z) {
   const white = new THREE.MeshStandardMaterial({ color: '#f3eddf', roughness: .82 });
   const dark = new THREE.MeshStandardMaterial({ color: '#383b35' });
   const pink = new THREE.MeshStandardMaterial({ color: '#d9878b', roughness: .8 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.2, 2.2), bodyMat);
-  body.position.y = 1.45; body.castShadow = true; rig.add(body);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), bodyMat);
+  body.scale.set(.9, .72, 1.25);
+  body.position.y = 1.4; body.castShadow = true; rig.add(body);
   const head = new THREE.Group(); head.position.set(0, 1.85, 1.05); rig.add(head);
-  const face = new THREE.Mesh(new THREE.SphereGeometry(.49, 9, 7), white); face.scale.set(1, 1.05, .9); face.castShadow = true; head.add(face);
-  const muzzle = new THREE.Mesh(new THREE.SphereGeometry(.29, 8, 6), pink); muzzle.position.set(0, -.2, .38); head.add(muzzle);
+  const face = new THREE.Mesh(new THREE.SphereGeometry(.49, 18, 14), white); face.scale.set(1, 1.05, .9); face.castShadow = true; head.add(face);
+  const muzzle = new THREE.Mesh(new THREE.SphereGeometry(.29, 16, 12), pink); muzzle.position.set(0, -.2, .38); head.add(muzzle);
   for (const side of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.055, 6, 5), dark); eye.position.set(side * .23, .08, .39); head.add(eye);
-    const horn = new THREE.Mesh(new THREE.ConeGeometry(.09, .35, 5), new THREE.MeshStandardMaterial({ color: '#d6c9a1' }));
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), dark); eye.position.set(side * .23, .08, .39); head.add(eye);
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(.09, .35, 10), new THREE.MeshStandardMaterial({ color: '#d6c9a1' }));
     horn.position.set(side * .32, .47, 0); horn.rotation.z = side * -.3; head.add(horn);
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(.14, 7, 5), pink); ear.scale.set(1.4, .45, .6); ear.position.set(side * .55, .25, 0); head.add(ear);
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 9), pink); ear.scale.set(1.4, .45, .6); ear.position.set(side * .55, .25, 0); head.add(ear);
   }
   const legs = [];
   for (const xoff of [-.5, .5]) for (const zoff of [-.73, .73]) {
     const pivot = new THREE.Group(); pivot.position.set(xoff, 1, zoff); rig.add(pivot);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.12, .15, .95, 6), white); leg.position.y = -.42; leg.castShadow = true; pivot.add(leg);
-    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .2, 6), dark); hoof.position.y = -.85; pivot.add(hoof);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.12, .15, .95, 10), white); leg.position.y = -.42; leg.castShadow = true; pivot.add(leg);
+    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .2, 10), dark); hoof.position.y = -.85; pivot.add(hoof);
     legs.push(pivot);
   }
   const udder = new THREE.Mesh(new THREE.SphereGeometry(.26, 7, 6), pink); udder.scale.set(1.2, .7, .8); udder.position.set(0, .92, .15); rig.add(udder);
   const tail = new THREE.Group(); tail.position.set(0, 1.75, -1.05); rig.add(tail);
-  const tailMesh = new THREE.Mesh(new THREE.CylinderGeometry(.045, .065, .8, 5), white); tailMesh.position.z = -.37; tailMesh.rotation.x = Math.PI / 2; tail.add(tailMesh);
-  const tuft = new THREE.Mesh(new THREE.SphereGeometry(.12, 6, 5), dark); tuft.position.z = -.75; tail.add(tuft);
+  const tailMesh = new THREE.Mesh(new THREE.CylinderGeometry(.045, .065, .8, 10), white); tailMesh.position.z = -.37; tailMesh.rotation.x = Math.PI / 2; tail.add(tailMesh);
+  const tuft = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), dark); tuft.position.z = -.75; tail.add(tuft);
   scene.add(rig);
   return { name, rig, head, legs, tail, phase: Math.random() * 6, x, z };
 }
@@ -56,10 +57,10 @@ function makeChicken(scene, name, x, z) {
   const rig = new THREE.Group(); rig.position.set(x, 0, z);
   const white = new THREE.MeshStandardMaterial({ color: name === 'Pepper' ? '#d9d4c6' : '#f4ead3', roughness: .8 });
   const red = new THREE.MeshStandardMaterial({ color: '#c64d43' });
-  const body = new THREE.Mesh(new THREE.SphereGeometry(.48, 8, 6), white); body.scale.set(.78, 1, 1.12); body.position.y = .6; body.castShadow = true; rig.add(body);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(.48, 18, 14), white); body.scale.set(.78, 1, 1.12); body.position.y = .6; body.castShadow = true; rig.add(body);
   const head = new THREE.Group(); head.position.set(0, 1.05, .22); rig.add(head);
-  const headBall = new THREE.Mesh(new THREE.SphereGeometry(.25, 8, 6), white); head.add(headBall);
-  const beak = new THREE.Mesh(new THREE.ConeGeometry(.11, .26, 5), new THREE.MeshStandardMaterial({ color: '#e89a3d' })); beak.rotation.x = -Math.PI / 2; beak.position.z = .29; head.add(beak);
+  const headBall = new THREE.Mesh(new THREE.SphereGeometry(.25, 14, 11), white); head.add(headBall);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(.11, .26, 10), new THREE.MeshStandardMaterial({ color: '#e89a3d' })); beak.rotation.x = -Math.PI / 2; beak.position.z = .29; head.add(beak);
   const comb = new THREE.Mesh(new THREE.BoxGeometry(.14, .2, .1), red); comb.position.y = .23; head.add(comb);
   for (const side of [-1, 1]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(.035, 5, 4), new THREE.MeshStandardMaterial({ color: '#292b25' })); eye.position.set(side * .15, .04, .2); head.add(eye);

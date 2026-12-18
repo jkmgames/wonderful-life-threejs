@@ -20,7 +20,7 @@ renderer.toneMappingExposure = 1;
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2('#9bc4bd', .0045);
-const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, .1, 180);
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, .1, 180);
 camera.position.set(-1, 7, 23);
 const hemi = new THREE.HemisphereLight('#a9d8f7', '#69734a', 1);
 scene.add(hemi);
@@ -32,6 +32,8 @@ sun.shadow.camera.left = -28; sun.shadow.camera.right = 28;
 sun.shadow.camera.top = 28; sun.shadow.camera.bottom = -28;
 sun.shadow.camera.near = .5; sun.shadow.camera.far = 95;
 sun.shadow.bias = -.00022;
+sun.shadow.normalBias = .025;
+sun.shadow.radius = 4;
 scene.add(sun);
 scene.add(sun.target);
 

@@ -46,7 +46,6 @@ export class UI {
     musicSlider.addEventListener('input', event => {
       this.state.audio.musicVolume = Number(event.target.value);
       this.audio.setSettings(this.state.audio);
-      event.target.blur();
     });
     sfxSlider.addEventListener('input', event => {
       this.state.audio.sfxVolume = Number(event.target.value);
@@ -96,7 +95,7 @@ export class UI {
       this.reticle.style.display = 'none';
       return;
     }
-    this.prompt.innerHTML = `<kbd>E</kbd>${description}`;
+    this.prompt.innerHTML = `<kbd>Right Click</kbd>${description}`;
     this.prompt.classList.add('visible');
     const screen = target.position.clone().add(new THREE.Vector3(0, .8, 0)).project(this.camera);
     this.reticle.style.left = `${(screen.x * .5 + .5) * window.innerWidth}px`;
@@ -133,6 +132,33 @@ export class UI {
 
   closeModal() {
     this.modalRoot.innerHTML = '';
+  }
+
+  isModalOpen() {
+    return this.modalRoot.childElementCount > 0;
+  }
+
+  openInventory(state, selectSlot) {
+    const items = [
+      ['turnipSeeds', 'Turnip seeds', '🌱'], ['tomatoSeeds', 'Tomato seeds', '🌱'],
+      ['cornSeeds', 'Corn seeds', '🌱'], ['strawberrySeeds', 'Strawberry seeds', '🌱'],
+      ['turnip', 'Turnips', '🥔'], ['tomato', 'Tomatoes', '🍅'], ['corn', 'Corn', '🌽'],
+      ['strawberry', 'Strawberries', '🍓'], ['snacks', 'Farm snacks', '🍞'],
+      ['eggs', 'Eggs', '🥚'], ['flowers', 'Wildflowers', '🌼'], ['blueFeather', 'Blue Feather', '🪶'],
+    ];
+    const itemCards = items.map(([key, label, icon]) =>
+      `<div class="inventory-item"><span>${icon}</span><div>${label}</div><strong>${state.inventory[key] ?? 0}</strong></div>`).join('');
+    const toolCards = [
+      ['⛏️', 'Hoe'], ['🚿', 'Watering Can'], ['🌾', 'Sickle'], ['🥔', 'Turnip Seeds'],
+      ['🍅', 'Tomato Seeds'], ['🌽', 'Corn Seeds'], ['🍓', 'Strawberry Seeds'], ['🍞', 'Farm Snack'],
+    ].map(([icon, label], index) =>
+      `<button class="inventory-tool" type="button" data-slot="${index + 1}"><span>${icon}</span><small>${index + 1} · ${label}</small></button>`).join('');
+    const content = `<h3>In your bag</h3><div class="inventory-grid">${itemCards}</div><h3>Equip a tool</h3><div class="inventory-tools">${toolCards}</div>`;
+    this.openModal('Farm Bag', `Your supplies · ${formatMoney(state.gold)} · press E or Esc to close`, content, 'Close');
+    this.modalRoot.querySelectorAll('[data-slot]').forEach(button => button.addEventListener('click', () => {
+      selectSlot(Number(button.dataset.slot));
+      this.closeModal();
+    }));
   }
 
   openShop(farming, state) {

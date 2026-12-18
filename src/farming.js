@@ -40,20 +40,20 @@ export class Farming {
       const leafMat = new THREE.MeshStandardMaterial({ color: stage === 2 ? '#4e9c52' : '#68ad5d', side: THREE.DoubleSide, roughness: .8 });
       const leafCount = stage === 0 ? 2 : 4;
       for (let i = 0; i < leafCount; i++) {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(.24, 6, 4), leafMat);
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(.24, 14, 10), leafMat);
         leaf.scale.set(1.3, .35, .55);
         leaf.position.set(Math.cos(i * Math.PI / 2) * .19, height * .48 + .08, Math.sin(i * Math.PI / 2) * .19);
         leaf.rotation.z = (i % 2 ? 1 : -1) * .35;
         plant.add(leaf);
       }
       if (stage === 2) {
-        const vegetable = new THREE.Mesh(new THREE.IcosahedronGeometry(.25, 1), new THREE.MeshStandardMaterial({ color: cropColors[plot.crop], roughness: .55 }));
+        const vegetable = new THREE.Mesh(new THREE.SphereGeometry(.25, 16, 12), new THREE.MeshStandardMaterial({ color: cropColors[plot.crop], roughness: .55 }));
         vegetable.scale.set(plot.crop === 'corn' ? .6 : 1, plot.crop === 'corn' ? 1.3 : .9, .8);
         vegetable.position.set(.13, height * .65 + .13, 0);
         plant.add(vegetable);
         if (plot.crop === 'strawberry' || plot.crop === 'tomato') {
           for (const [x, z] of [[-.19, .12], [.2, -.12]]) {
-            const fruit = new THREE.Mesh(new THREE.SphereGeometry(.14, 7, 6), new THREE.MeshStandardMaterial({ color: cropColors[plot.crop] }));
+            const fruit = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 9), new THREE.MeshStandardMaterial({ color: cropColors[plot.crop] }));
             fruit.position.set(x, height * .45, z);
             plant.add(fruit);
           }
