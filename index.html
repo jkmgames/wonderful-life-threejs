@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#a9d892" />
+    <link rel="icon" href="data:," />
+    <title>Wonderful Life 3JS</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="world" aria-label="Wonderful Life 3JS game world"></canvas>
+      <div id="loading-screen"><strong>Waking up the valley…</strong><span>Three.js loads from esm.sh. If this message stays here, check your internet connection.</span></div>
+      <section id="hud" aria-live="polite">
+        <div class="top-left">
+          <div class="brand"><span class="brand-mark">✿</span><div><strong>Wonderful Life</strong><small>Forget-Me-Not Valley</small></div></div>
+          <div id="calendar" class="hud-card"></div>
+          <div id="vitals" class="hud-card"></div>
+        </div>
+        <div class="top-right">
+          <div id="audio-controls" class="hud-card audio-controls">
+            <label><button id="toggle-music" type="button" aria-label="Toggle Music">♫ On</button><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.2" title="Music Volume" /></label>
+            <label><button id="toggle-sfx" type="button" aria-label="Toggle Sound Effects">♬ On</button><input id="sfx-volume" type="range" min="0" max="1" step="0.05" value="0.6" title="SFX Volume" /></label>
+          </div>
+          <button id="new-farm" class="hud-card reset-button" type="button">↻ New Farm</button>
+        </div>
+        <div id="prompt" class="prompt"></div>
+        <div id="target-reticle" class="reticle" aria-hidden="true"></div>
+        <div id="popup-layer" aria-live="polite"></div>
+        <div id="toast" role="status"></div>
+        <div id="hotbar" class="hotbar"></div>
+        <div class="controls-hint">WASD move <span>·</span> Shift jog <span>·</span> E interact <span>·</span> Q / E orbit <span>·</span> 1–8 tools</div>
+      </section>
+      <div id="modal-root"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
